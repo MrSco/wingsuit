@@ -12,7 +12,7 @@ Measured on a Quest 3, Horizon OS build 210 (Android 14, API 34), on 2026-12-19,
 ## Input (accessibility `dispatchGesture`)
 
 - Works. A gesture at display-0 `(100,100)` reached the probe window as `raw=(100,100)`, `x,y=(100,30)` inside a view that starts 70 px down (the panel's title area). **Gesture coordinates are display-0 coordinates, and since windows sit at the origin, those equal window-local coordinates.**
-- Hit testing follows display-0 z-order across the stacked windows. A tap at `(600,400)`, outside the 500 px probe window, landed in the Browser window underneath, raised it, and clicked whatever was there (it launched an immersive game). **A tap outside the target window's bounds is dangerous and must be refused.**
+- Hit testing follows display-0 z-order across the stacked windows. A tap at `(600,400)`, outside the 500 px probe window, landed in the Browser window underneath, raised it, and clicked it (`TYPE_VIEW_CLICKED` from `com.oculus.browser`). An immersive game started moments later, but another agent was testing that game on the same headset at the time, so the launch was probably a coincidence. **A tap outside the target window's bounds still reaches whatever window is underneath, so it must be refused.**
 - Meta's screen-share picker (`com.meta.systemui/.media.VrMediaProjectionAppSelectorActivity`) is hidden from accessibility services and ignores injected gestures, `input tap` and `input mouse tap`. Consent can't be automated, which is correct.
 - Settings can't be started from adb (`com.android.settings` homepage isn't exported to shell).
 
@@ -35,7 +35,7 @@ Measured on a Quest 3, Horizon OS build 210 (Android 14, API 34), on 2026-12-19,
 
 ## Other observations
 
-- `settings put secure enabled_accessibility_services` plus `accessibility_enabled 1` enables a third-party service. Append to the existing list. Once, after `am force-stop` of the probe, the probe dropped out of the list and had to be re-added. Plain reinstalls kept it.
+- `settings put secure enabled_accessibility_services` plus `accessibility_enabled 1` enables a third-party service. Append to the existing list. Once the probe dropped out of the list and had to be re-added. Plain reinstalls kept it. Another agent was using the headset at the same time, so this may have been an outside change rather than an Android behaviour.
 - `com.oculus.vrshell.FocusPlaceholderActivity` appeared when the immersive game launched, before any MediaProjection call.
 - `adb shell screencap` fails on this build.
 
