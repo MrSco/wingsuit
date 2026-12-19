@@ -5,3 +5,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Joyride"
 include(":app")
+include(":probe")

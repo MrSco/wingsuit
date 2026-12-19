@@ -1,0 +1,25 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <application android:label="Wingsuit Probe" android:theme="@android:style/Theme.DeviceDefault">
+        <activity android:name=".ProbeActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".ConsentActivity" android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <service android:name=".CaptureService" android:exported="false"
+            android:foregroundServiceType="mediaProjection"/>
+        <service android:name=".ProbeA11y" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true" android:label="Wingsuit Probe">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/a11y"/>
+        </service>
+        <receiver android:name=".Command" android:exported="true">
+            <intent-filter><action android:name="dev.wingsuit.probe.CMD"/></intent-filter>
+        </receiver>
+    </application>
+</manifest>
